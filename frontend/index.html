@@ -14,7 +14,6 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #818cf8;
       --green: #22c55e;
       --amber: #f59e0b;
       --red: #ef4444;
@@ -29,17 +28,11 @@
       padding-bottom: 84px;
       line-height: 1.45;
     }
-
-    /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
       padding: 12px 16px;
-      background: rgba(11, 15, 25, 0.9);
+      background: rgba(11, 15, 25, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -61,19 +54,14 @@
     .icon-btn.spinning { animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Main container */
     main { max-width: 680px; margin: 0 auto; padding: 14px 16px; }
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Hero Countdown */
     .hero {
       background: linear-gradient(135deg, #16223a 0%, #1d1b3a 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
-      cursor: pointer;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 16px; cursor: pointer;
     }
     .hero-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
     .hero-title { font-size: 18px; font-weight: 700; margin: 4px 0; }
@@ -86,7 +74,6 @@
     .cd-val { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
     .cd-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; }
 
-    /* Controls */
     .search-box {
       width: 100%; padding: 11px 14px; border-radius: 12px;
       background: var(--surface); border: 1px solid var(--border);
@@ -100,12 +87,11 @@
     }
     .seg-btn.active { background: var(--accent); border-color: var(--accent); color: #06101c; }
 
-    /* Cards */
     .list { display: flex; flex-direction: column; gap: 10px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 14px; cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.12s ease;
     }
     .card:active { transform: scale(0.985); }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
@@ -121,13 +107,11 @@
     .badge.warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
     .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); }
 
-    /* Progress bar */
     .bar-wrap { margin-top: 10px; }
     .bar-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     .bar-track { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--green)); }
 
-    /* Compare */
     .compare-pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     select {
       width: 100%; padding: 10px 12px; border-radius: 12px;
@@ -139,13 +123,12 @@
       border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
     }
     .cmp-table th, .cmp-table td {
-      padding: 10px 10px; font-size: 13px; border-bottom: 1px solid var(--border); text-align: center;
+      padding: 10px 8px; font-size: 13px; border-bottom: 1px solid var(--border); text-align: center;
     }
     .cmp-table th { background: var(--surface-2); font-size: 12px; color: var(--muted); }
     .cmp-table td:first-child { text-align: left; color: var(--muted); font-size: 12px; }
     .win { color: #4ade80; font-weight: 700; }
 
-    /* Bottom Nav */
     nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
       display: grid; grid-template-columns: repeat(3, 1fr);
@@ -159,7 +142,6 @@
     .nav-btn .ico { font-size: 19px; }
     .nav-btn.active { color: var(--accent); }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.72);
       display: none; align-items: flex-end; justify-content: center;
@@ -187,8 +169,6 @@
       width: 100%; padding: 11px; border-radius: 12px; border: 1px solid var(--border);
       background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 8px;
     }
-
-    /* Toast & Empty */
     .toast {
       position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 50;
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
@@ -214,30 +194,27 @@
   <div id="toast" class="toast"></div>
 
   <main>
-    <!-- ПУСКИ -->
     <section id="view-launches" class="view active">
       <div id="heroWrap"></div>
       <input id="launchSearch" class="search-box" type="search" placeholder="Поиск миссии, ракеты или агентства..." oninput="renderLaunches()" />
       <div class="seg-row">
-        <button class="seg-btn active" data-ltype="upcoming" onclick="setLaunchFilter('upcoming', this)">Предстоящие</button>
-        <button class="seg-btn" data-ltype="previous" onclick="setLaunchFilter('previous', this)">Прошедшие</button>
-        <button class="seg-btn" data-ltype="all" onclick="setLaunchFilter('all', this)">Все</button>
+        <button class="seg-btn active" onclick="setLaunchFilter('upcoming', this)">Предстоящие</button>
+        <button class="seg-btn" onclick="setLaunchFilter('previous', this)">Прошедшие</button>
+        <button class="seg-btn" onclick="setLaunchFilter('all', this)">Все</button>
       </div>
       <div id="launchesList" class="list"></div>
     </section>
 
-    <!-- РАКЕТЫ -->
     <section id="view-rockets" class="view">
       <input id="rocketSearch" class="search-box" type="search" placeholder="Поиск ракеты, семейства или производителя..." oninput="renderRockets()" />
       <div class="seg-row">
-        <button class="seg-btn active" data-rfilter="all" onclick="setRocketFilter('all', this)">Все</button>
-        <button class="seg-btn" data-rfilter="active" onclick="setRocketFilter('active', this)">Действующие</button>
-        <button class="seg-btn" data-rfilter="reusable" onclick="setRocketFilter('reusable', this)">Многоразовые</button>
+        <button class="seg-btn active" onclick="setRocketFilter('all', this)">Все</button>
+        <button class="seg-btn" onclick="setRocketFilter('active', this)">Действующие</button>
+        <button class="seg-btn" onclick="setRocketFilter('reusable', this)">Многоразовые</button>
       </div>
       <div id="rocketsList" class="list"></div>
     </section>
 
-    <!-- СРАВНЕНИЕ -->
     <section id="view-compare" class="view">
       <div class="compare-pickers">
         <select id="cmpA" onchange="renderCompare()"></select>
@@ -248,18 +225,17 @@
   </main>
 
   <nav>
-    <button class="nav-btn active" data-tab="launches" onclick="switchTab('launches', this)">
+    <button class="nav-btn active" onclick="switchTab('launches', this)">
       <span class="ico">🚀</span><span>Пуски</span>
     </button>
-    <button class="nav-btn" data-tab="rockets" onclick="switchTab('rockets', this)">
+    <button class="nav-btn" onclick="switchTab('rockets', this)">
       <span class="ico">🛰️</span><span>Ракеты</span>
     </button>
-    <button class="nav-btn" data-tab="compare" onclick="switchTab('compare', this)">
+    <button class="nav-btn" onclick="switchTab('compare', this)">
       <span class="ico">⚖️</span><span>Сравнение</span>
     </button>
   </nav>
 
-  <!-- Модальное окно деталей -->
   <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal">
       <div class="modal-head">
@@ -273,13 +249,12 @@
     </div>
   </div>
 
-  <!-- Модальное окно настроек API -->
   <div id="apiModal" class="modal-backdrop" onclick="if(event.target===this) closeApiModal()">
     <div class="modal">
       <div class="modal-head">
         <div>
           <div style="font-size:17px;font-weight:800;">Подключение к FastAPI</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Укажите URL вашего сервера на Render или localhost</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Укажите URL вашего сервера на Render</div>
         </div>
         <button class="modal-close" onclick="closeApiModal()">✕</button>
       </div>
@@ -290,8 +265,7 @@
   </div>
 
   <script>
-    // После деплоя на Render замените строку ниже на ваш URL, например:
-    // const DEFAULT_API_BASE = "https://aidb-space-api.onrender.com";
+    // После деплоя на Render вставь свой URL вместо пустых кавычек:
     const DEFAULT_API_BASE = "";
 
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -308,14 +282,391 @@
       try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(type); } catch (_) {}
     }
 
-    // Демо-данные в точном формате схемы database.py
     const DEMO_ROCKETS = [
-      { id: 164, name: "Falcon 9 Block 5", full_name: "Falcon 9 Block 5", family: "Falcon", manufacturer: "SpaceX", country_code: "USA", active: 1, reusable: 1, description: "Двухступенчатая ракета-носитель среднего/тяжёлого класса с многоразовой первой ступенью. Мировой лидер по числу орбитальных пусков.", height_m: 70, diameter_m: 3.7, launch_mass_t: 549, leo_capacity_kg: 22800, gto_capacity_kg: 8## Шаг 2: Файлы бэкенда (папка `backend`)
+      { id: 164, name: "Falcon 9 Block 5", full_name: "Falcon 9 Block 5", family: "Falcon", manufacturer: "SpaceX", country_code: "USA", active: 1, reusable: 1, description: "Двухступенчатая ракета-носитель с многоразовой первой ступенью. Мировой лидер по частоте орбитальных запусков.", height_m: 70, diameter_m: 3.7, launch_mass_t: 549, leo_capacity_kg: 22800, gto_capacity_kg: 8300, launch_cost_usd: "$67M", maiden_flight: "2018-05-11", total_launches: 390, successful_launches: 389, failed_launches: 1 },
+      { id: 465, name: "Starship", full_name: "Starship / Super Heavy", family: "Starship", manufacturer: "SpaceX", country_code: "USA", active: 1, reusable: 1, description: "Полностью многоразовая сверхтяжёлая транспортная система для полётов на орбиту, Луну и Марс.", height_m: 121, diameter_m: 9, launch_mass_t: 5000, leo_capacity_kg: 150000, gto_capacity_kg: 21000, launch_cost_usd: "$100M", maiden_flight: "2023-04-20", total_launches: 8, successful_launches: 5, failed_launches: 3 },
+      { id: 134, name: "Союз-2.1б", full_name: "Союз-2.1б", family: "Союз", manufacturer: "РКЦ Прогресс", country_code: "RUS", active: 1, reusable: 0, description: "Модернизированная трёхступенчатая ракета среднего класса с двигателем РД-0124 на третьей ступени.", height_m: 46.3, diameter_m: 2.95, launch_mass_t: 312, leo_capacity_kg: 8200, gto_capacity_kg: 3250, launch_cost_usd: "$48M", maiden_flight: "2006-12-27", total_launches: 76, successful_launches: 74, failed_launches: 2 },
+      { id: 173, name: "Ангара-А5", full_name: "Ангара-А5", family: "Ангара", manufacturer: "ГКНПЦ им. Хруничева", country_code: "RUS", active: 1, reusable: 0, description: "Российская ракета тяжёлого класса на экологически чистом топливе (керосин + жидкий кислород).", height_m: 55.4, diameter_m: 8.86, launch_mass_t: 773, leo_capacity_kg: 24500, gto_capacity_kg: 7500, launch_cost_usd: "$100M", maiden_flight: "2014-12-23", total_launches: 4, successful_launches: 3, failed_launches: 1 },
+      { id: 161, name: "Falcon Heavy", full_name: "Falcon Heavy", family: "Falcon", manufacturer: "SpaceX", country_code: "USA", active: 1, reusable: 1, description: "Сверхтяжёлая ракета из трёх ускорителей Falcon 9 для тяжёлых геостационарных и межпланетных миссий.", height_m: 70, diameter_m: 12.2, launch_mass_t: 1420, leo_capacity_kg: 63800, gto_capacity_kg: 26700, launch_cost_usd: "$97M", maiden_flight: "2018-02-06", total_launches: 11, successful_launches: 11, failed_launches: 0 },
+      { id: 215, name: "Ariane 6", full_name: "Ariane 64", family: "Ariane", manufacturer: "ArianeGroup", country_code: "FRA", active: 1, reusable: 0, description: "Европейская ракета-носитель тяжёлого класса модульной конфигурации (A62 / A64) от ESA.", height_m: 63, diameter_m: 5.4, launch_mass_t: 860, leo_capacity_kg: 21650, gto_capacity_kg: 11500, launch_cost_usd: "$115M", maiden_flight: "2024-07-09", total_launches: 2, successful_launches: 2, failed_launches: 0 },
+      { id: 26, name: "Electron", full_name: "Electron", family: "Electron", manufacturer: "Rocket Lab", country_code: "NZL", active: 1, reusable: 1, description: "Лёгкая коммерческая ракета из углекомпозита с двигателями Rutherford на электрических насосах.", height_m: 18, diameter_m: 1.2, launch_mass_t: 13, leo_capacity_kg: 300, gto_capacity_kg: null, launch_cost_usd: "$7.5M", maiden_flight: "2017-05-25", total_launches: 60, successful_launches: 56, failed_launches: 4 },
+      { id: 488, name: "Vulcan Centaur", full_name: "Vulcan Centaur VC2S", family: "Vulcan", manufacturer: "ULA", country_code: "USA", active: 1, reusable: 0, description: "Тяжёлая метановая ракета-носитель ULA с двигателями BE-4 и разгонным блоком Centaur V.", height_m: 61.6, diameter_m: 5.4, launch_mass_t: 546, leo_capacity_kg: 27200, gto_capacity_kg: 14500, launch_cost_usd: "$110M", maiden_flight: "2024-01-08", total_launches: 2, successful_launches: 2, failed_launches: 0 }
+    ];
 
-### 1. `backend/requirements.txt`
+    const now = Date.now();
+    const DEMO_LAUNCHES = [
+      { id: "d1", name: "Starlink Group 12-9", rocket_id: 164, rocket_name: "Falcon 9 Block 5", agency: "SpaceX", net_date: new Date(now + 19 * 3600e3).toISOString(), status_name: "Go for Launch", status_abbrev: "Go", is_upcoming: 1, pad_name: "SLC-40", location_name: "Мыс Канаверал, США", orbit: "LEO", mission_description: "Вывод новой партии спутников связи Starlink на низкую околоземную орбиту." },
+      { id: "d2", name: "Прогресс МС-31", rocket_id: 134, rocket_name: "Союз-2.1б", agency: "Роскосмос", net_date: new Date(now + 4 * 86400e3).toISOString(), status_name: "To Be Confirmed", status_abbrev: "TBC", is_upcoming: 1, pad_name: "Площадка 31/6", location_name: "Байконур", orbit: "LEO", mission_description: "Доставка топлива, воды, оборудования и грузов экипажу МКС." },
+      { id: "d3", name: "Starship Flight 9", rocket_id: 465, rocket_name: "Starship / Super Heavy", agency: "SpaceX", net_date: new Date(now + 11 * 86400e3).toISOString(), status_name: "To Be Determined", status_abbrev: "TBD", is_upcoming: 1, pad_name: "Orbital Launch Mount A", location_name: "Starbase, Техас", orbit: "Suborbital", mission_description: "Очередной испытательный полёт сверхтяжёлой системы Starship с отработкой посадки." },
+      { id: "d4", name: "Europa Clipper", rocket_id: 161, rocket_name: "Falcon Heavy", agency: "SpaceX / NASA", net_date: new Date(now - 12 * 86400e3).toISOString(), status_name: "Launch Successful", status_abbrev: "Success", is_upcoming: 0, pad_name: "LC-39A", location_name: "Космический центр Кеннеди", orbit: "Heliocentric", mission_description: "Межпланетная станция NASA для исследования подлёдного океана спутника Юпитера Европы." },
+      { id: "d5", name: "Kinéis IoT Batch 4", rocket_id: 26, rocket_name: "Electron", agency: "Rocket Lab", net_date: new Date(now - 25 * 86400e3).toISOString(), status_name: "Launch Successful", status_abbrev: "Success", is_upcoming: 0, pad_name: "LC-1B", location_name: "Махия, Новая Зеландия", orbit: "SSO", mission_description: "Запуск пяти спутников интернета вещей для французской группировки Kinéis." }
+    ];
 
-```txt
-fastapi==0.115.0
-uvicorn[standard]==0.30.6
-httpx==0.27.2
-apscheduler==3.10.4
+    let state = {
+      rockets: [...DEMO_ROCKETS],
+      launches: [...DEMO_LAUNCHES],
+      launchFilter: "upcoming",
+      rocketFilter: "all",
+      isLive: false,
+      apiBase: (localStorage.getItem("aidb_api_base") || DEFAULT_API_BASE).replace(/\/+$/, "")
+    };
+
+    let countdownTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function updateStatusPill() {
+      const pill = document.getElementById("statusPill");
+      const txt = document.getElementById("statusText");
+      pill.classList.toggle("live", state.isLive);
+      txt.textContent = state.isLive ? "Live API" : "Demo";
+    }
+
+    async function fetchWithTimeout(url, ms = 5000) {
+      const ctrl = new AbortController();
+      const id = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      } finally {
+        clearTimeout(id);
+      }
+    }
+
+    async function loadData(manual = false) {
+      const btn = document.getElementById("refreshBtn");
+      btn.classList.add("spinning");
+
+      if (!state.apiBase) {
+        state.rockets = [...DEMO_ROCKETS];
+        state.launches = [...DEMO_LAUNCHES];
+        state.isLive = false;
+        updateStatusPill();
+        renderAll();
+        btn.classList.remove("spinning");
+        if (manual) showToast("Демо-режим (укажи URL сервера)");
+        return;
+      }
+
+      try {
+        const [rockets, upcoming, previous] = await Promise.all([
+          fetchWithTimeout(`${state.apiBase}/api/rockets`),
+          fetchWithTimeout(`${state.apiBase}/api/launches?type=upcoming&limit=20`),
+          fetchWithTimeout(`${state.apiBase}/api/launches?type=previous&limit=20`)
+        ]);
+        if (Array.isArray(rockets) && rockets.length) state.rockets = rockets;
+        state.launches = [...(upcoming || []), ...(previous || [])];
+        state.isLive = true;
+        if (manual) showToast("Данные обновлены с сервера");
+      } catch (e) {
+        state.rockets = [...DEMO_ROCKETS];
+        state.launches = [...DEMO_LAUNCHES];
+        state.isLive = false;
+        showToast("Сервер недоступен — показаны демо-данные");
+      } finally {
+        updateStatusPill();
+        renderAll();
+        btn.classList.remove("spinning");
+      }
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "Дата уточняется";
+      const d = new Date(iso);
+      return isNaN(d) ? iso : d.toLocaleString("ru-RU", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function statusBadgeClass(abbrev = "") {
+      const s = abbrev.toLowerCase();
+      if (s.includes("success")) return "ok";
+      if (s.includes("fail")) return "fail";
+      if (s === "go") return "go";
+      return "warn";
+    }
+
+    function renderHero() {
+      const wrap = document.getElementById("heroWrap");
+      const next = state.launches
+        .filter(l => l.is_upcoming && l.net_date && new Date(l.net_date).getTime() > Date.now())
+        .sort((a, b) => new Date(a.net_date) - new Date(b.net_date))[0];
+
+      if (!next) { wrap.innerHTML = ""; return; }
+
+      wrap.innerHTML = `
+        <div class="hero" onclick="openLaunchModal('${next.id}')">
+          <div class="hero-label">Ближайший старт • ${next.agency}</div>
+          <div class="hero-title">${next.name}</div>
+          <div class="hero-sub">${next.rocket_name} • ${next.location_name || ""}</div>
+          <div class="countdown">
+            <div class="cd-box"><div class="cd-val" id="cdD">--</div><div class="cd-lbl">дней</div></div>
+            <div class="cd-box"><div class="cd-val" id="cdH">--</div><div class="cd-lbl">часов</div></div>
+            <div class="cd-box"><div class="cd-val" id="cdM">--</div><div class="cd-lbl">мин</div></div>
+            <div class="cd-box"><div class="cd-val" id="cdS">--</div><div class="cd-lbl">сек</div></div>
+          </div>
+        </div>
+      `;
+
+      if (countdownTimer) clearInterval(countdownTimer);
+      const tick = () => {
+        const diff = Math.max(0, new Date(next.net_date).getTime() - Date.now());
+        const d = Math.floor(diff / 86400e3);
+        const h = Math.floor((diff % 86400e3) / 3600e3);
+        const m = Math.floor((diff % 3600e3) / 60e3);
+        const s = Math.floor((diff % 60e3) / 1000);
+        const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v).padStart(2, "0"); };
+        set("cdD", d); set("cdH", h); set("cdM", m); set("cdS", s);
+      };
+      tick();
+      countdownTimer = setInterval(tick, 1000);
+    }
+
+    function renderLaunches() {
+      const q = document.getElementById("launchSearch").value.trim().toLowerCase();
+      let items = state.launches.filter(l => {
+        if (state.launchFilter === "upcoming" && !l.is_upcoming) return false;
+        if (state.launchFilter === "previous" && l.is_upcoming) return false;
+        if (q) {
+          const hay = `${l.name} ${l.rocket_name} ${l.agency} ${l.location_name}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const list = document.getElementById("launchesList");
+      if (!items.length) { list.innerHTML = `<div class="empty">Пуски не найдены</div>`; return; }
+
+      list.innerHTML = items.map(l => `
+        <div class="card" onclick="openLaunchModal('${l.id}')">
+          <div class="card-top">
+            <div>
+              <div class="card-title">${l.name}</div>
+              <div class="card-sub">${l.rocket_name} • ${l.agency}</div>
+            </div>
+            <span class="badge ${statusBadgeClass(l.status_abbrev)}">${l.status_abbrev || "TBD"}</span>
+          </div>
+          <div class="meta-row">
+            <span>📅 ${fmtDate(l.net_date)}</span>
+            <span>📍 ${l.location_name || "Неизвестно"}</span>
+            ${l.orbit && l.orbit !== "N/A" ? `<span>🛰️ ${l.orbit}</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderRockets() {
+      const q = document.getElementById("rocketSearch").value.trim().toLowerCase();
+      const items = state.rockets.filter(r => {
+        if (state.rocketFilter === "active" && !r.active) return false;
+        if (state.rocketFilter === "reusable" && !r.reusable) return false;
+        if (q) {
+          const hay = `${r.name} ${r.full_name || ""} ${r.manufacturer || ""} ${r.family || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const list = document.getElementById("rocketsList");
+      if (!items.length) { list.innerHTML = `<div class="empty">Ракеты не найдены</div>`; return; }
+
+      list.innerHTML = items.map(r => {
+        const rate = r.total_launches ? Math.round((r.successful_launches / r.total_launches) * 100) : 0;
+        return `
+          <div class="card" onclick="openRocketModal(${r.id})">
+            <div class="card-top">
+              <div>
+                <div class="card-title">${r.name}</div>
+                <div class="card-sub">${r.manufacturer || "—"} • ${r.country_code || "N/A"}</div>
+              </div>
+              <span class="badge ${r.active ? "ok" : "warn"}">${r.active ? "В строю" : "Архив"}</span>
+            </div>
+            <div class="meta-row">
+              <span>📏 ${r.height_m ? r.height_m + " м" : "—"}</span>
+              <span>📦 НОО: ${r.leo_capacity_kg ? (r.leo_capacity_kg / 1000).toFixed(1) + " т" : "—"}</span>
+              ${r.reusable ? `<span>♻️ Многоразовая</span>` : ""}
+            </div>
+            <div class="bar-wrap">
+              <div class="bar-head"><span>Пусков: ${r.total_launches || 0}</span><span>Успешность: ${rate}%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${rate}%"></div></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function initComparePickers() {
+      const selA = document.getElementById("cmpA");
+      const selB = document.getElementById("cmpB");
+      const opts = state.rockets.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
+      const prevA = selA.value, prevB = selB.value;
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+      if (state.rockets.length >= 2) {
+        selA.value = prevA && state.rockets.some(r => r.id == prevA) ? prevA : state.rockets[0].id;
+        selB.value = prevB && state.rockets.some(r => r.id == prevB) ? prevB : state.rockets[1].id;
+      }
+      renderCompare();
+    }
+
+    function renderCompare() {
+      const a = state.rockets.find(r => r.id == document.getElementById("cmpA").value);
+      const b = state.rockets.find(r => r.id == document.getElementById("cmpB").value);
+      const wrap = document.getElementById("compareResult");
+      if (!a || !b) { wrap.innerHTML = `<div class="empty">Недостаточно данных для сравнения</div>`; return; }
+
+      const rate = r => r.total_launches ? Math.round((r.successful_launches / r.total_launches) * 100) : 0;
+      const rows = [
+        ["Высота, м", a.height_m, b.height_m],
+        ["Масса, т", a.launch_mass_t, b.launch_mass_t],
+        ["ПН на НОО, кг", a.leo_capacity_kg, b.leo_capacity_kg],
+        ["ПН на ГПО, кг", a.gto_capacity_kg, b.gto_capacity_kg],
+        ["Всего пусков", a.total_launches, b.total_launches],
+        ["Надёжность, %", rate(a), rate(b)]
+      ];
+
+      wrap.innerHTML = `
+        <table class="cmp-table">
+          <thead><tr><th>Параметр</th><th>${a.name}</th><th>${b.name}</th></tr></thead>
+          <tbody>
+            ${rows.map(([lbl, va, vb]) => {
+              const na = Number(va) || 0, nb = Number(vb) || 0;
+              return `<tr>
+                <td>${lbl}</td>
+                <td class="${na > nb ? "win" : ""}">${va ?? "—"}</td>
+                <td class="${nb > na ? "win" : ""}">${vb ?? "—"}</td>
+              </tr>`;
+            }).join("")}
+            <tr>
+              <td>Многоразовость</td>
+              <td>${a.reusable ? "Да" : "Нет"}</td>
+              <td>${b.reusable ? "Да" : "Нет"}</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    function openLaunchModal(id) {
+      haptic();
+      const l = state.launches.find(x => String(x.id) === String(id));
+      if (!l) return;
+      document.getElementById("modalTitle").textContent = l.name;
+      document.getElementById("modalSub").textContent = `${l.agency} • ${fmtDate(l.net_date)}`;
+      const rocketExists = state.rockets.some(r => r.id === l.rocket_id);
+      document.getElementById("modalBody").innerHTML = `
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:12px;">${l.mission_description || "Описание миссии пока отсутствует."}</p>
+        <div class="specs-grid">
+          <div class="spec-box"><div class="spec-k">Ракета</div><div class="spec-v">${l.rocket_name}</div></div>
+          <div class="spec-box"><div class="spec-k">Статус</div><div class="spec-v">${l.status_name || l.status_abbrev}</div></div>
+          <div class="spec-box"><div class="spec-k">Площадка</div><div class="spec-v">${l.pad_name || "—"}</div></div>
+          <div class="spec-box"><div class="spec-k">Орбита</div><div class="spec-v">${l.orbit || "—"}</div></div>
+        </div>
+        ${rocketExists ? `<button class="btn-primary" onclick="openRocketModal(${l.rocket_id})">Открыть карточку ракеты</button>` : ""}
+        ${l.webcast_url ? `<button class="btn-secondary" onclick="window.open('${l.webcast_url}', '_blank')">Смотреть трансляцию</button>` : ""}
+      `;
+      openModal();
+    }
+
+    function openRocketModal(id) {
+      haptic();
+      const r = state.rockets.find(x => x.id === id);
+      if (!r) return;
+      const rate = r.total_launches ? Math.round((r.successful_launches / r.total_launches) * 100) : 0;
+      const related = state.launches.filter(l => l.rocket_id === r.id).slice(0, 5);
+
+      document.getElementById("modalTitle").textContent = r.full_name || r.name;
+      document.getElementById("modalSub").textContent = `${r.manufacturer || "—"} • ${r.country_code || "N/A"}`;
+      document.getElementById("modalBody").innerHTML = `
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:12px;">${r.description || "Описание отсутствует."}</p>
+        <div class="bar-wrap" style="margin-bottom:12px;">
+          <div class="bar-head"><span>Успешных: ${r.successful_launches} из ${r.total_launches}</span><span>${rate}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${rate}%"></div></div>
+        </div>
+        <div class="specs-grid">
+          <div class="spec-box"><div class="spec-k">Высота / Диаметр</div><div class="spec-v">${r.height_m || "—"} м / ${r.diameter_m || "—"} м</div></div>
+          <div class="spec-box"><div class="spec-k">Стартовая масса</div><div class="spec-v">${r.launch_mass_t ? r.launch_mass_t + " т" : "—"}</div></div>
+          <div class="spec-box"><div class="spec-k">ПН на НОО</div><div class="spec-v">${r.leo_capacity_kg ? r.leo_capacity_kg.toLocaleString("ru-RU") + " кг" : "—"}</div></div>
+          <div class="spec-box"><div class="spec-k">ПН на ГПО</div><div class="spec-v">${r.gto_capacity_kg ? r.gto_capacity_kg.toLocaleString("ru-RU") + " кг" : "—"}</div></div>
+          <div class="spec-box"><div class="spec-k">Первый пуск</div><div class="spec-v">${r.maiden_flight || "—"}</div></div>
+          <div class="spec-box"><div class="spec-k">Стоимость пуска</div><div class="spec-v">${r.launch_cost_usd || "—"}</div></div>
+        </div>
+        ${related.length ? `
+          <div style="font-size:13px;font-weight:700;margin:12px 0 8px;">Последние / ближайшие пуски</div>
+          ${related.map(l => `<div class="spec-box" style="margin-bottom:6px;"><div style="font-weight:700;font-size:13px;">${l.name}</div><div class="spec-k">${fmtDate(l.net_date)} • ${l.status_abbrev}</div></div>`).join("")}
+        ` : ""}
+      `;
+      openModal();
+    }
+
+    function openModal() {
+      document.getElementById("detailModal").classList.add("open");
+      if (tg) tg.BackButton.show();
+    }
+    function closeModal() {
+      document.getElementById("detailModal").classList.remove("open");
+      if (tg) tg.BackButton.hide();
+    }
+
+    function openApiModal() {
+      document.getElementById("apiUrlInput").value = state.apiBase;
+      document.getElementById("apiModal").classList.add("open");
+      if (tg) tg.BackButton.show();
+    }
+    function closeApiModal() {
+      document.getElementById("apiModal").classList.remove("open");
+      if (tg) tg.BackButton.hide();
+    }
+    function saveApiUrl() {
+      const val = document.getElementById("apiUrlInput").value.trim().replace(/\/+$/, "");
+      state.apiBase = val;
+      localStorage.setItem("aidb_api_base", val);
+      closeApiModal();
+      loadData(true);
+    }
+    function resetApiUrl() {
+      state.apiBase = "";
+      localStorage.removeItem("aidb_api_base");
+      closeApiModal();
+      loadData(true);
+    }
+
+    function setLaunchFilter(type, btn) {
+      haptic();
+      state.launchFilter = type;
+      btn.parentElement.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderLaunches();
+    }
+
+    function setRocketFilter(type, btn) {
+      haptic();
+      state.rocketFilter = type;
+      btn.parentElement.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderRockets();
+    }
+
+    function switchTab(tab, btn) {
+      haptic();
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + tab).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function renderAll() {
+      renderHero();
+      renderLaunches();
+      renderRockets();
+      initComparePickers();
+    }
+
+    loadData(false);
+  </script>
+</body>
+</html>
