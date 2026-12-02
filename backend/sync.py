@@ -2,7 +2,7 @@ import os
 import httpx
 from database import get_connection
 
-BASE_URL = os.getenv("LL2_BASE_URL", "https://lldev.thespacedevs.com/2.3.0")
+BASE_URL = (os.getenv("LL2_BASE_URL") or "https://lldev.thespacedevs.com/2.3.0").strip().strip("\"'")
 
 
 def _extract_image(obj: dict | None) -> str | None:
