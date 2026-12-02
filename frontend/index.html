@@ -1,1 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AIDB Space — База пусков и ракет</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1c263b;
+      --border: #25334d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      line-height: 1.45;
+    }
 
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(11, 15, 25, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text); cursor: pointer;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+    .status-pill.live .status-dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 15px; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .icon-btn.spinning { animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Main container */
+    main { max-width: 680px; margin: 0 auto; padding: 14px 16px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Hero Countdown */
+    .hero {
+      background: linear-gradient(135deg, #16223a 0%, #1d1b3a 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .hero-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+    .hero-title { font-size: 18px; font-weight: 700; margin: 4px 0; }
+    .hero-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .cd-box {
+      background: rgba(11, 15, 25, 0.55); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 8px 4px; text-align: center;
+    }
+    .cd-val { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .cd-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+
+    /* Controls */
+    .search-box {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-size: 14px; outline: none; margin-bottom: 12px;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .seg-row { display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 2px; }
+    .seg-btn {
+      flex-shrink: 0; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .seg-btn.active { background: var(--accent); border-color: var(--accent); color: #06101c; }
+
+    /* Cards */
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px; cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .card:active { transform: scale(0.985); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+    .card-title { font-weight: 700; font-size: 15px; }
+    .card-sub { font-size: 13px; color: var(--muted); }
+    .badge {
+      flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--surface-2); color: var(--text);
+    }
+    .badge.ok { background: rgba(34, 197, 94, 0.16); color: #4ade80; }
+    .badge.fail { background: rgba(239, 68, 68, 0.16); color: #f87171; }
+    .badge.go { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .badge.warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+    /* Progress bar */
+    .bar-wrap { margin-top: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .bar-track { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--green)); }
+
+    /* Compare */
+    .compare-pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    select {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-size: 13px; outline: none;
+    }
+    .cmp-table {
+      width: 100%; border-collapse: collapse; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+    }
+    .cmp-table th, .cmp-table td {
+      padding: 10px 10px; font-size: 13px; border-bottom: 1px solid var(--border); text-align: center;
+    }
+    .cmp-table th { background: var(--surface-2); font-size: 12px; color: var(--muted); }
+    .cmp-table td:first-child { text-align: left; color: var(--muted); font-size: 12px; }
+    .win { color: #4ade80; font-weight: 700; }
+
+    /* Bottom Nav */
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      background: rgba(19, 26, 42, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); font-size: 12px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px; cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 19px; }
+    .nav-btn.active { color: var(--accent); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.72);
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 680px; max-height: 86vh; overflow-y: auto;
+      background: var(--surface); border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0; padding: 18px 16px 28px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .modal-close {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      width: 32px; height: 32px; border-radius: 10px; font-size: 16px; cursor: pointer; flex-shrink: 0;
+    }
+    .specs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 14px 0; }
+    .spec-box { background: var(--surface-2); border-radius: 10px; padding: 10px; }
+    .spec-k { font-size: 11px; color: var(--muted); }
+    .spec-v { font-size: 14px; font-weight: 700; margin-top: 2px; }
+    .btn-primary {
+      width: 100%; padding: 12px; border-radius: 12px; border: none;
+      background: var(--accent); color: #06101c; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 10px;
+    }
+    .btn-secondary {
+      width: 100%; padding: 11px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 8px;
+    }
+
+    /* Toast & Empty */
+    .toast {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 50;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .toast.show { opacity: 1; }
+    .empty { text-align: center; color: var(--muted); padding: 32px 12px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="brand-dot"></span> AIDB Space</div>
+    <div class="header-actions">
+      <button id="statusPill" class="status-pill" onclick="openApiModal()">
+        <span class="status-dot"></span>
+        <span id="statusText">Demo</span>
+      </button>
+      <button id="refreshBtn" class="icon-btn" title="Обновить" onclick="loadData(true)">↻</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+
+  <main>
+    <!-- ПУСКИ -->
+    <section id="view-launches" class="view active">
+      <div id="heroWrap"></div>
+      <input id="launchSearch" class="search-box" type="search" placeholder="Поиск миссии, ракеты или агентства..." oninput="renderLaunches()" />
+      <div class="seg-row">
+        <button class="seg-btn active" data-ltype="upcoming" onclick="setLaunchFilter('upcoming', this)">Предстоящие</button>
+        <button class="seg-btn" data-ltype="previous" onclick="setLaunchFilter('previous', this)">Прошедшие</button>
+        <button class="seg-btn" data-ltype="all" onclick="setLaunchFilter('all', this)">Все</button>
+      </div>
+      <div id="launchesList" class="list"></div>
+    </section>
+
+    <!-- РАКЕТЫ -->
+    <section id="view-rockets" class="view">
+      <input id="rocketSearch" class="search-box" type="search" placeholder="Поиск ракеты, семейства или производителя..." oninput="renderRockets()" />
+      <div class="seg-row">
+        <button class="seg-btn active" data-rfilter="all" onclick="setRocketFilter('all', this)">Все</button>
+        <button class="seg-btn" data-rfilter="active" onclick="setRocketFilter('active', this)">Действующие</button>
+        <button class="seg-btn" data-rfilter="reusable" onclick="setRocketFilter('reusable', this)">Многоразовые</button>
+      </div>
+      <div id="rocketsList" class="list"></div>
+    </section>
+
+    <!-- СРАВНЕНИЕ -->
+    <section id="view-compare" class="view">
+      <div class="compare-pickers">
+        <select id="cmpA" onchange="renderCompare()"></select>
+        <select id="cmpB" onchange="renderCompare()"></select>
+      </div>
+      <div id="compareResult"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="nav-btn active" data-tab="launches" onclick="switchTab('launches', this)">
+      <span class="ico">🚀</span><span>Пуски</span>
+    </button>
+    <button class="nav-btn" data-tab="rockets" onclick="switchTab('rockets', this)">
+      <span class="ico">🛰️</span><span>Ракеты</span>
+    </button>
+    <button class="nav-btn" data-tab="compare" onclick="switchTab('compare', this)">
+      <span class="ico">⚖️</span><span>Сравнение</span>
+    </button>
+  </nav>
+
+  <!-- Модальное окно деталей -->
+  <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div id="modalTitle" style="font-size:18px;font-weight:800;"></div>
+          <div id="modalSub" style="font-size:13px;color:var(--muted);margin-top:2px;"></div>
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Модальное окно настроек API -->
+  <div id="apiModal" class="modal-backdrop" onclick="if(event.target===this) closeApiModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:17px;font-weight:800;">Подключение к FastAPI</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Укажите URL вашего сервера на Render или localhost</div>
+        </div>
+        <button class="modal-close" onclick="closeApiModal()">✕</button>
+      </div>
+      <input id="apiUrlInput" class="search-box" type="url" placeholder="https://aidb-space-api.onrender.com" />
+      <button class="btn-primary" onclick="saveApiUrl()">Сохранить и подключиться</button>
+      <button class="btn-secondary" onclick="resetApiUrl()">Сбросить на демо-режим</button>
+    </div>
+  </div>
+
+  <script>
+    // После деплоя на Render замените строку ниже на ваш URL, например:
+    // const DEFAULT_API_BASE = "https://aidb-space-api.onrender.com";
+    const DEFAULT_API_BASE = "";
+
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      tg.BackButton.onClick(() => {
+        if (document.getElementById("detailModal").classList.contains("open")) closeModal();
+        else if (document.getElementById("apiModal").classList.contains("open")) closeApiModal();
+      });
+    }
+
+    function haptic(type = "light") {
+      try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(type); } catch (_) {}
+    }
+
+    // Демо-данные в точном формате схемы database.py
+    const DEMO_ROCKETS = [
+      { id: 164, name: "Falcon 9 Block 5", full_name: "Falcon 9 Block 5", family: "Falcon", manufacturer: "SpaceX", country_code: "USA", active: 1, reusable: 1, description: "Двухступенчатая ракета-носитель среднего/тяжёлого класса с многоразовой первой ступенью. Мировой лидер по числу орбитальных пусков.", height_m: 70, diameter_m: 3.7, launch_mass_t: 549, leo_capacity_kg: 22800, gto_capacity_kg: 8## Шаг 2: Файлы бэкенда (папка `backend`)
+
+### 1. `backend/requirements.txt`
+
+```txt
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+httpx==0.27.2
+apscheduler==3.10.4
